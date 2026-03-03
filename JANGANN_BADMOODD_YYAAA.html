@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Thayanggnaa Athwuuu</title>
+    <!-- Import Font Pixel -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff9a9e;
+            --primary-purple: #fad0c4;
+            --pixel-text: #4a4a4a;
+            --bg-color: #ffe6e6;
+            --book-cover: #ff6b6b;
+            --book-page: #fff0f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'VT323', monospace; /* Font pixel yang lebih mudah dibaca */
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Background Rame */
+            background-image: 
+                radial-gradient(circle, #ff9a9e 10%, transparent 10%),
+                radial-gradient(circle, #fad0c4 10%, transparent 10%);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            animation: bgMove 10s linear infinite;
+        }
+
+        /* Animasi Background Bergerak */
+        @keyframes bgMove {
+            0% { background-position: 0 0, 25px 25px; }
+            100% { background-position: 50px 50px, 75px 75px; }
+        }
+
+        /* Efek Scanline Retro */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Container Buku */
+        .book-container {
+            position: relative;
+            width: 350px;
+            height: 500px;
+            perspective: 1500px;
+            z-index: 10;
+        }
+
+        /* Halaman Buku Umum */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--book-page);
+            border-radius: 10px 20px 20px 10px;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.1), 5px 5px 15px rgba(0,0,0,0.2);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: var(--pixel-text);
+            border: 4px solid #fff;
+            transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+            backface-visibility: hidden;
+            overflow-y: auto; /* Agar teks panjang bisa discroll */
+        }
+
+        /* Cover Depan (Halaman 1) */
+        .cover {
+            background: var(--book-cover);
+            z-index: 5;
+            transform-origin: left;
+            transform: rotateY(0deg);
+            border: 4px solid #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cover h1 {
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px #000;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Gembok */
+        .lock-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+
+        .cover:hover .lock-icon {
+            transform: scale(1.1);
+        }
+
+        .pin-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .pin-input {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1rem;
+            padding: 10px;
+            text-align: center;
+            margin-top: 10px;
+            width: 60%;
+        }
+
+        .pin-btn {
+            background: var(--primary-pink);
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Animasi Membuka Buku */
+        .book-container.open .cover {
+            transform: rotateY(-160deg);
+            transition-delay: 0.5s;
+        }
+
+        /* Halaman Isi */
+        .page-1 {
+            z-index: 4;
+            transform: rotateY(0deg);
+        }
+
+        .page-2 {
+            z-index: 3;
+            transform: rotateY(0deg);
+        }
+
+        .page-3 {
+            z-index: 2;
+            transform: rotateY(0deg);
+        }
+
+        /* Efek saat halaman dibuka */
+        .book-container.open .page-1 {
+            transform: rotateY(-180deg);
+            transition-delay: 0.5s;
+        }
+        
+        .book-container.open .page-2 {
+            transform: rotateY(-180deg);
+            transition-delay: 0.7s;
+        }
+
+        .book-container.open .page-3 {
+            transform: rotateY(-180deg);
+            transition-delay: 0.9s;
+        }
+
+        /* Dekorasi Rame */
+        .hearts {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 3s linear infinite;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Scrollbar Kustom */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff0f5; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff9a9e; 
+            border-radius: 4px;
+        }
+
+        /* Pesan Error PIN */
+        .error-msg {
+            color: #ff4757;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        /* Instruksi Scroll */
+        .scroll-hint {
+            position: absolute;
+            bottom: 20px;
+            font-size: 1rem;
+            color: #ff6b6b;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="scanlines"></div>
+
+    <div class="book-container" id="book">
+        <!-- Halaman 1: Cover & Gembok -->
+        <div class="page cover" id="cover">
+            <div class="lock-icon">🔒</div>
+            <h1>SECRET BOOK</h1>
+            <p style="color: white; font-size: 0.8rem; margin-top: 10px;">Tap to Open</p>
+
+            <!-- Overlay PIN -->
+            <div class="pin-overlay" id="pinOverlay">
+                <h3 style="color: white; font-family: 'Press Start 2P'; font-size: 1rem;">ENTER PIN</h3>
+                <input type="password" id="pinInput" class="pin-input" maxlength="6" placeholder="****">
+                <button class="pin-btn" onclick="checkPin()">OPEN</button>
+                <div class="error-msg" id="errorMsg">SALAH! COBA LAGI</div>
+            </div>
+        </div>
+
+        <!-- Halaman 2: Pesan Pertama -->
+        <div class="page page-1">
+            <p>haiiiii thayanggnaa athwuuu-!!!! jwumpaa agwiii diciniiii&gt;&lt; timaacwiii udaaa bukaa webb iniiii yyaaaaa :3 bagaimanaaa kabarr kamuu?? ssemogaa kebahagiaan teruss menyertaii thawmuuuuu-!!!!!....</p>
+            <div class="scroll-hint">Geser ke bawah &gt;</div>
+        </div>
+
+        <!-- Halaman 3: Pesan Kedua -->
+        <div class="page page-2">
+            <p>haiii thayanggnaaa athwuuuu.... untukk kamuuu yang mungkin sedang memeluk rinduu atau mendekapp lukaa.. aku tidak tahuu bagaimanaa kondisi kamu secara nyataa.. aku hanya tauu kondisi kamuu ketika lelahh dan bahagiaa melalui virtuall.. its okayy sayangg.. meskipun aku gaada disampingmu secara nyataaa, tapi kamu harus ingat KAMU TIDAKK SENDIRIANNNN otheyyyy???!!!!... bellcamaa athwuuu.. kamu tidak perlu kuat sepanjang waktu.. kamu boleh marah, kecewa, menangis, atau bahkan diam sajaaa (tapi ga aku rekomenin untuk yang diam aja inii, malah lebih bagus kamu ngocehhh kaya buwunggg). akuu duduk disebelah kamuu, bukann untuk menghakimi, tapi untuk menemanimuu memungutt kembalii serpihann yang pernah berserakann.. kalaupunn tidak akan utuh lagii.. setidaknyaa aku berharap kamu bisa menerimanyaa tanpa merasa kurangg, rumpang, dan hina lagiii.. aku berharapp kamuu berhenti menyalahkan dirimu sendirii atas setiapp keadaannn.. otheyyy???.. semoga setiap halaman kehidupan kamuu, aku selalu menjadi pelukan hangat untuk jiwamuu, semoga kamu merasa dirangkull, dimengerti, dan buahaagiaaa sepanjangg waktuuu" -dari greyyyy imuttt kawaiiineee~</p>
+            <div class="scroll-hint">Geser ke bawah &gt;</div>
+        </div>
+
+        <!-- Halaman 4: Pesan Terakhir -->
+        <div class="page page-3">
+            <p>setiapp orangg menjalani kisah hidupnya masing-masing, menghadapi hari beratnya masing-masing sendiri. setiap orang bertempur di peperangan mereka yang sama sekali tidak kita ketahui, hanya karena tampak baik-baik saja, bukan berarti tidak ada apa-apaa... untukk ituu thayangggnaa athwuuu, jecennn acuuuu, cintakuuu duniakuuu, dari jauh aku rentangkann tanganku lebar lebarrrrrrrrrrrrrrrr bangetttt, kukirimkan sebuah pelukan yang hangattt untuk kamuuu, berharap itu mampuu menguatkan goyahmuu, mengusap air matamuu, menyembuhkan setiap lukaamuu, dan menemanimuu bertumbuhhhh... TIMAAACIIIIII THAYANGGNAAA ATHWUUUUU-!!!!!</p>
+        </div>
+    </div>
+
+    <script>
+        const book = document.getElementById('book');
+        const cover = document.getElementById('cover');
+        const pinOverlay = document.getElementById('pinOverlay');
+        const pinInput = document.getElementById('pinInput');
+        const errorMsg = document.getElementById('errorMsg');
+        const correctPin = "150226";
+
+        // 1. Klik Gembok untuk Memunculkan Input PIN
+        cover.addEventListener('click', () => {
+            pinOverlay.style.display = 'flex';
+            pinInput.focus();
+        });
+
+        // 2. Cek PIN
+        function checkPin() {
+            if (pinInput.value === correctPin) {
+                // PIN Benar
+                errorMsg.style.display = 'none';
+                pinOverlay.style.display = 'none';
+                book.classList.add('open'); // Animasi membuka buku
+                
+                // Buat efek conf
